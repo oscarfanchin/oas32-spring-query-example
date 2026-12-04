@@ -1,6 +1,6 @@
 # OpenAPI 3.2 QUERY with Spring MVC
 
-A small book catalog backed by an in-memory H2 database. The example uses Spring Boot 4.2.0, Spring Framework 7.1, the standard springdoc 3.2.1 starter, and the [Jackson 3 Swagger builds](https://github.com/khayashi4337/oas32-maven-repo). It uses `swagger-core:3.0.1-oas32.1` at runtime and `swagger-parser:2.1.50-oas32.2` in the tests.
+A small book catalog backed by an in-memory H2 database. The example uses Spring Boot 4.2.0, Spring Framework 7.1, and springdoc `3.2.1-oas32.1` from the [OpenAPI 3.2 Maven repository](https://khayashi4337.github.io/oas32-maven-repo/). The starter brings in `swagger-core:3.0.1-oas32.1`. The tests use `swagger-parser:2.1.50-oas32.2` from the same repository.
 
 ## Run
 
@@ -28,7 +28,7 @@ curl http://localhost:8080/v3/api-docs -o openapi.json
 
 Use `curl.exe` explicitly in PowerShell if `curl` is aliased. The YAML document is available at `/v3/api-docs.yaml` and Swagger UI at [`/swagger-ui.html`](http://localhost:8080/swagger-ui.html).
 
-[`@QueryMapping`](src/main/java/example/books/QueryMapping.java) composes Spring MVC's `@RequestMapping(method = RequestMethod.QUERY)`. [`LocalOpenApi32Configuration`](src/main/java/example/books/LocalOpenApi32Configuration.java) reuses the operations that springdoc builds for annotated MVC controllers, attaches QUERY operations to their paths, and selects the Swagger 3.2 writers. The `springdoc.api-docs.version` property keeps its default value.
+[`@QueryMapping`](src/main/java/example/books/QueryMapping.java) composes Spring MVC's `@RequestMapping(method = RequestMethod.QUERY)`. Setting `springdoc.api-docs.version=openapi_3_2` enables OpenAPI 3.2 output, including QUERY operations, through the springdoc starter.
 
 `mvn test` exercises CRUD and QUERY through Spring MVC with MockMvc, parses both OpenAPI documents, and writes them to `target/openapi.json` and `target/openapi.yaml`.
 
